@@ -1,5 +1,5 @@
 [project]
-name = "30-agents-toolkit"
+name = "agents-toolkit"
 version = "0.1.0"
 description = "31 production-ready AI agent architectures built from first principles"
 readme = "README.md"
@@ -17,32 +17,31 @@ dependencies = [
     "pillow>=10.0.0",
     "openai>=1.0.0",
     "fpdf2>=2.8.7",
+    "streamlit>=1.35.0",
 ]
 
+[project.scripts]
+agents-toolkit = "interface.app:cli"
+
 [project.optional-dependencies]
+notebooks = [
+    "jupyter>=1.0.0",
+    "ipykernel>=6.0.0",
+]
+
+[dependency-groups]
 dev = [
     "pytest>=8.0.0",
     "pytest-asyncio>=0.23.0",
     "pytest-cov>=5.0.0",
-]
-notebooks = [
-    "jupyter>=1.0.0",
-    "ipykernel>=6.0.0",
 ]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
 testpaths = ["tests"]
 
-[tool.uv]
-dev-dependencies = [
-    "pytest>=8.0.0",
-    "pytest-asyncio>=0.23.0",
-    "pytest-cov>=5.0.0",
-]
-
 [tool.hatch.build.targets.wheel]
-packages = ["core", "agents"]
+packages = ["core", "agents", "interface"]
 
 [build-system]
 requires = ["hatchling"]

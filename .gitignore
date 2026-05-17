@@ -13,3 +13,4 @@ build/
 venv/
 .uv/
 *.ipynb_checkpoints/
+.streamlit/secrets.toml

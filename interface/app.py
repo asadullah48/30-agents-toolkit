@@ -51,7 +51,7 @@ def _init_state() -> None:
         "history": [],
         "stateful_agents": {},
         "provider": "mock",
-        "api_key": os.environ.get("ANTHROPIC_API_KEY", ""),
+        "api_key": (st.secrets.get("ANTHROPIC_API_KEY", "") if hasattr(st, "secrets") else "") or os.environ.get("ANTHROPIC_API_KEY", ""),
     }
     for k, v in defaults.items():
         if k not in st.session_state:
@@ -292,3 +292,4 @@ def cli() -> None:
     import subprocess
     app_path = Path(__file__)
     subprocess.run(["streamlit", "run", str(app_path), "--server.headless", "false"], check=False)
+

@@ -259,6 +259,41 @@ Each PDF covers: agent design patterns, key concepts, example inputs/outputs, an
 
 ---
 
+## Agentic AI Alignment
+
+This repo *is* the agentic-AI reference material, so alignment is structural
+rather than aspirational:
+
+- **Autonomy** -- every agent implements one contract, `BaseAgent.run(AgentInput) -> AgentOutput`
+  (`core/base_agent.py`), and several compose autonomously: `ToolUsingAgent` runs a
+  ReAct reason+act loop, `AgenticWorkflowSystem` executes a DAG of sub-agents, and
+  `ChainOrchestrator` pipelines outputs between agents without a human in the loop.
+- **Resilience** -- `LLMClient` (`core/llm_client.py`) abstracts Mock/Anthropic/OpenAI
+  behind one interface via `LLM_PROVIDER`, so a provider outage or key issue doesn't
+  require touching agent code; all 31 agents are pinned to Pydantic v2 I/O types
+  (`core/types.py`), and 70 tests run entirely against `MockLLM` -- zero network
+  dependency for CI.
+- **Adaptivity** -- `MemoryAugmentedAgent` pairs short-term (deque) and long-term
+  (ChromaDB) memory (`core/memory.py`); `SelfImprovingAgent` implements a
+  generate-critique-revise loop; `ToolRegistry` (`core/tools.py`) lets any agent pick
+  up new capabilities via decorator registration, no core changes required.
+
+## Roadmap
+
+- [ ] Real multi-agent handoff between the catalogued agents (today they compose via
+      `ChainOrchestrator`/`AgenticWorkflowSystem`, but no agent currently calls another
+      agent as a tool)
+- [ ] Persist `LongTermMemory` beyond a session (currently ChromaDB, in-process)
+- [ ] Add an OpenTelemetry-style trace export alongside `ExplainableAgent`'s reasoning trace
+- [ ] CI workflow running the 70-test suite on push
+
+## Author
+
+Built by **Asadullah Shafique**
+
+Explore my portfolio showcasing Agentic AI projects and real-world applications:
+[asadullahshafique-devunity.vercel.app](https://asadullahshafique-devunity.vercel.app)
+
 ## License
 
 MIT -- see [LICENSE](LICENSE)
